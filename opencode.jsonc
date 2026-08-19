@@ -1,0 +1,46 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "minimax-coding-plan/MiniMax-M3",
+  "formatter": {
+    "prettier": {
+      "command": ["pnpm", "exec", "prettier", "--write", "{file}"],
+      "extensions": [".ts", ".tsx", ".js", ".jsx", ".json", ".md"],
+      "enabled": true
+    },
+    "dotnet format": {
+      "command": ["dotnet", "format", "--include", "{file}", "--verbosity", "quiet"],
+      "extensions": [".cs"],
+      "enabled": true
+    }
+  },
+  "permissions": {
+    "edit": "allow",
+    "bash": {
+      "*": "allow",
+      "rm -rf *": "deny",
+      "rm -rf /*": "deny",
+      "git push --force *": "deny",
+      "git push --force-with-lease *": "ask",
+      "git reset --hard *": "deny",
+      "git clean -fd *": "ask",
+      "git clean -fdx *": "deny"
+    },
+    "webfetch": "allow",
+    "task": "allow"
+  },
+  "agent": {
+    "build": {
+      "model": "minimax-coding-plan/MiniMax-M3",
+      "prompt": "{file:./.opencode/agents/build.md}"
+    }
+  },
+  "instructions": [
+    "You are working on a .NET 10 + React 19 monorepo named NetReactBoilerplate.",
+    "Backend uses Clean Architecture + CQRS (Domain, Application, Infrastructure, Web, AppHost, ServiceDefaults, Shared).",
+    "Frontend is Vite + React 19 + TypeScript located at src/Web/ClientApp/.",
+    "Aspire App Host orchestrates the API, PostgreSQL (Docker), and the Vite dev server.",
+    "Centralized package management: Directory.Packages.props (NuGet) and pnpm catalog (npm).",
+    "Always run `dotnet build` and `pnpm build` before declaring work complete.",
+    "Use the skill files in .opencode/skills/ as the source of truth for stack conventions."
+  ]
+}

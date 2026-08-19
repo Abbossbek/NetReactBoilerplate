@@ -1,0 +1,14 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { LoginForm } from '@/features/auth/components/login-form';
+
+export const Route = createFileRoute('/login')({
+  component: LoginPage,
+});
+
+function LoginPage() {
+  return (
+    <div className="mx-auto max-w-sm">
+      <LoginForm />
+    </div>
+  );
+}
