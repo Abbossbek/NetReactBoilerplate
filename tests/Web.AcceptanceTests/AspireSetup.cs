@@ -47,9 +47,11 @@ public class AspireSetup
             .StartAsync(cancellationToken)
             .WaitAsync(cancellationToken);
 
+        // WebFrontend is only added to the AppHost in Run mode (`dotnet run`).
+        // In Test mode we only wait for the API + Database.
         await Task.WhenAll(
-            App.ResourceNotifications.WaitForResourceHealthyAsync(Services.WebApi, cancellationToken).WaitAsync(cancellationToken),
-            App.ResourceNotifications.WaitForResourceHealthyAsync(Services.WebFrontend, cancellationToken).WaitAsync(cancellationToken));
+            App.ResourceNotifications.WaitForResourceHealthyAsync(Services.Database, cancellationToken).WaitAsync(cancellationToken),
+            App.ResourceNotifications.WaitForResourceHealthyAsync(Services.WebApi, cancellationToken).WaitAsync(cancellationToken));
     }
 
     [OneTimeTearDown]
