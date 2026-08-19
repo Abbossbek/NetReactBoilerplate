@@ -14,7 +14,7 @@ builder.AddWebServices();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+if (app.Environment.IsDevelopment() || app.Environment.IsEnvironment("Testing"))
 {
     await app.InitialiseDatabaseAsync();
 }
@@ -24,8 +24,14 @@ else
     app.UseHsts();
 }
 
-app.UseHttpsRedirection();
-app.UseCors(static builder => 
+// Skip HTTPS redirection in the Testing environment — the test host has no HTTPS endpoint
+// and the test client cannot resolve a port to redirect to.
+if (!app.Environment.IsEnvironment("Testing"))
+{
+    app.UseHttpsRedirection();
+}
+
+app.UseCors(static builder =>
     builder.AllowAnyMethod()
         .AllowAnyHeader()
         .AllowAnyOrigin());
